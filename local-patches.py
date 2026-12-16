@@ -344,16 +344,16 @@ patch('yohaku-oss/packages/rich-content/src/styles/yohaku-block-styles.css',
 
 # --- 13. 恢复 theme=yohaku|shiro（上游 975d5931 去掉 shiro，mx 14.16 返回空 theme → Hero/Footer 全空）---
 patch('apps/web/src/app/[locale]/api.tsx',
-      "  const data = await apiClient.aggregate.getAggregateData<AppThemeConfig>(\n    'yohaku',",
-      "  const data = await apiClient.aggregate.getAggregateData<AppThemeConfig>(\n    'yohaku|shiro',",
+      "    const data = await apiClient.aggregate.getAggregateData<AppThemeConfig>(\n      'yohaku',",
+      "    const data = await apiClient.aggregate.getAggregateData<AppThemeConfig>(\n      'yohaku|shiro',",
       'theme param yohaku|shiro')
 patch('apps/web/src/app/feed/route.tsx',
       "    apiClient.aggregate.getAggregateData<AppThemeConfig>('yohaku'),\n  ])",
       "    apiClient.aggregate.getAggregateData<AppThemeConfig>('yohaku|shiro'),\n  ])",
       'theme param yohaku|shiro')
 patch('apps/web/src/lib/og-renderer.tsx',
-      "      await apiClient.aggregate.getAggregateData<AppThemeConfig>('yohaku')\n",
-      "      await apiClient.aggregate.getAggregateData<AppThemeConfig>('yohaku|shiro')\n",
+      "      apiClient.aggregate.getAggregateData<AppThemeConfig>('yohaku'),\n      documentPromise,",
+      "      apiClient.aggregate.getAggregateData<AppThemeConfig>('yohaku|shiro'),\n      documentPromise,",
       'theme param yohaku|shiro')
 patch('apps/web/src/lib/og-skill.tsx',
       "      apiClient.aggregate.getAggregateData<AppThemeConfig>('yohaku'),\n      fetchSkill(name),",
